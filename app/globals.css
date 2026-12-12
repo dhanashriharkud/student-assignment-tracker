@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 245 255;
+  --card: 255 255 255;
+  --fg: 15 23 42;
+  --muted: 100 116 139;
+  --line: 226 228 244;
+  --primary: 79 70 229;
+  --accent: 124 58 237;
+  --sidebar: 15 23 42;
+  --success: 22 163 74;
+  --warning: 217 119 6;
+  --danger: 220 38 38;
+}
+
+.dark {
+  --bg: 11 16 32;
+  --card: 19 26 46;
+  --fg: 226 232 240;
+  --muted: 148 163 184;
+  --line: 38 49 76;
+  --primary: 129 140 248;
+  --accent: 167 139 250;
+  --sidebar: 8 12 26;
+  --success: 74 222 128;
+  --warning: 251 191 36;
+  --danger: 248 113 113;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    /* Soft indigo and violet glow at the top of every page */
+    background-image:
+      radial-gradient(900px 420px at 100% -80px, rgb(var(--accent) / 0.10), transparent 70%),
+      radial-gradient(800px 420px at -5% -60px, rgb(var(--primary) / 0.08), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--muted) / 0.35) transparent;
+  }
+  ::selection {
+    background: rgb(var(--primary) / 0.22);
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary/60 ring-offset-2 ring-offset-bg;
+  }
+}
+
+@layer components {
+  /* Children fade up one after another (stat card rows) */
+  .stagger > * {
+    animation: fade-up 0.45s ease-out both;
+  }
+  .stagger > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger > *:nth-child(6) { animation-delay: 300ms; }
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-line/70;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent;
+    animation: shimmer 1.4s infinite;
+  }
+  .dark .skeleton::after {
+    @apply via-white/5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
